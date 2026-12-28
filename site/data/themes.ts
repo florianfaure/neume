@@ -1,5 +1,5 @@
 // Les données du catalogue de neume.dev : propres au site, les paquets n'en ont pas besoin.
-// Un thème par icône (les 513 sont couvertes ; `npm run check` du dépôt n'a pas à le vérifier, le
+// Un thème par icône (les 535 sont couvertes ; `npm run check` du dépôt n'a pas à le vérifier, le
 // site filtre sur les icônes qui existent) et quelques mots de plus pour la recherche.
 
 import { grand } from "@neume-icons/svg/data";
@@ -27,7 +27,7 @@ const RAW_THEMES: readonly (readonly [string, string])[] = [
   ["Objects", "lamp flashlight candle bucket broom backpack luggage shirt hat bandage pill syringe stethoscope dumbbell ball whistle"],
   ["Tools", "hammer pickaxe axe screwdriver saw drill pliers shovel trowel paint-roller stamp anvil gavel spool nut toolbox magnet ladder"],
   ["Cursors", "cursor-default cursor-pointer cursor-coin cursor-text cursor-grab cursor-grabbing cursor-not-allowed cursor-crosshair cursor-wait"],
-  ["Brands", "linkedin figma github x bluesky claude chatgpt dribbble behance instagram youtube threads discord notion"],
+  ["Brands", "linkedin figma github x bluesky claude chatgpt dribbble behance instagram youtube threads discord notion tiktok facebook messenger whatsapp telegram snapchat pinterest reddit twitch gemini medium substack spotify google apple-logo android slack gitlab linear framer stripe paypal"],
 ];
 
 export interface Theme {
@@ -75,4 +75,8 @@ export const KEYWORDS: Record<string, string> = {
   zap: "lightning flash fast",
   refresh: "reload sync",
   share: "export send",
+  gemini: "ai google",
+  "apple-logo": "ios mac",
+  stripe: "payment",
+  paypal: "payment",
 };
