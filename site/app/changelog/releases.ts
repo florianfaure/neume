@@ -16,6 +16,19 @@ export type Release = {
 
 export const RELEASES: Release[] = [
   {
+    version: "2.1.0",
+    date: "2026-12-29",
+    title: "22 new brands",
+    summary:
+      "The Brands category grows from 14 to 36 icons, starting with the social networks that were missing. Neume now has 535 icons, each with its solid version.",
+    changes: [
+      "Social and messaging: tiktok, facebook, messenger, whatsapp, telegram, snapchat, pinterest, reddit, twitch.",
+      "Reading and listening: medium, substack, spotify.",
+      "Tech and tools: google, gemini, android, apple-logo, slack, gitlab, linear, framer, stripe, paypal.",
+      "The Apple logo is apple-logo, <AppleLogo />, apple-logo.svg: apple is still the fruit.",
+    ],
+  },
+  {
     version: "2.0.0",
     date: "2026-11-21",
     title: "513 icons, twice the set",

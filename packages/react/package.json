@@ -1,6 +1,6 @@
 {
   "name": "@neume-icons/react",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Neume — a pixel icon set as React components. One module per icon, tree-shakeable.",
   "keywords": [
     "icons",
@@ -42,7 +42,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@neume-icons/svg": "^2.0.0"
+    "@neume-icons/svg": "^2.1.0"
   },
   "peerDependencies": {
     "react": ">=18"

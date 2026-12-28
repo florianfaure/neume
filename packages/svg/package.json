@@ -1,6 +1,6 @@
 {
   "name": "@neume-icons/svg",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Neume — a pixel icon set. Framework-agnostic core: sizing rule, SVG paths, icon data and prebuilt SVG files.",
   "keywords": [
     "icons",
