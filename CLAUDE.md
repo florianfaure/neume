@@ -63,7 +63,8 @@ une seconde copie de React sous les icônes (qui utilisent `useId`).
 
 **Les copies.** Les composants, tokens, polices et `lib/` du site sont des copies du portfolio, listées dans
 `site/COPIES.md` avec le commit d'origine. On ne les modifie **jamais** ici : on corrige dans le portfolio, puis
-`node scripts/copy-from-portfolio.mjs` les recopie (`--check` échoue si l'une diffère). Elles seront remplacées
+`node scripts/copy-from-portfolio.mjs` les recopie (`--check` échoue si l'une diffère
+du portfolio au commit noté dans `COPIES.md` ; ce que le portfolio a changé depuis est seulement signalé). Elles seront remplacées
 par le paquet Consort.
 
 ```bash
@@ -91,7 +92,8 @@ lance les tests du Worker (`npm test -w site`, Vitest dans le runtime Workers). 
 (`site/wrangler.jsonc`). Workers Builds le reconstruit depuis GitHub : **un push sur `main` met en production**,
 toute autre branche produit une URL de preview (`preview_urls`, actif depuis le déploiement de production qui l'a introduit). Réglages côté Cloudflare : racine du dépôt `/`, build
 `npm run build -w site`, déploiement `npx wrangler deploy -c site/wrangler.jsonc`, preview
-`npx wrangler preview -c site/wrangler.jsonc`. Le build distant ne lance **pas** `copies:check`, qui lit
+`npx wrangler preview -c site/wrangler.jsonc`. `.node-version` y fixe Node 24, comme la CI : `wrangler` refuse de
+tourner sous 22.19. Le build distant ne lance **pas** `copies:check`, qui lit
 `~/portfolio` : c'est `npm run check` en local qui le tient, avant de pousser. `www.neume.dev` redirige en 301
 vers l'apex, par une Redirect Rule de zone. `npx wrangler deploy` depuis `site/` reste possible en secours ;
 c'est un geste de Florian, comme tout ce qui touche le compte Cloudflare. `npm run check` de la racine ne
