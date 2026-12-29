@@ -13,15 +13,21 @@ Ce qui n'est pas une copie et qui est donc du site : `app/` (layout, pages), `da
 
 Commit du portfolio d'où viennent les copies : `61ce5c8016802c844bb730aee7cb0b684a983dd2`
 
+Depuis décembre 2026, le portfolio repose sur Consort (`components/consort/`, `lib/sounds.ts`, `@base-ui/react`,
+`motion`). Reprendre ses versions de `globals.css`, `button`, `dialog` ou `exhibit` ferait entrer tout cela ici :
+les copies restent à ce commit jusqu'à ce que le paquet Consort les remplace.
+
 ## Commandes
 
 ```bash
 cd site
 node scripts/copy-from-portfolio.mjs [chemin-du-portfolio]          # refait la copie (défaut : $PORTFOLIO_PATH ou ../../portfolio)
-node scripts/copy-from-portfolio.mjs [chemin-du-portfolio] --check  # échoue si une copie diffère de sa source, ou si components/ui contient un fichier non déclaré
+node scripts/copy-from-portfolio.mjs [chemin-du-portfolio] --check  # échoue si une copie diffère de sa source au commit ci-dessus, ou si components/ui contient un fichier non déclaré
 ```
 
 Après une mise à jour, remplace le commit ci-dessus par `git -C <portfolio> rev-parse HEAD`.
+Le `--check` compare les copies à CE commit, pas à l'état du jour du portfolio : le portfolio peut avancer sans
+bloquer Neume, et les fichiers qu'il a changés depuis sont seulement signalés.
 `npm run check` lance le `--check` ; sans portfolio sur la machine, il est sauté avec un avertissement.
 
 ## Fichiers copiés (59)

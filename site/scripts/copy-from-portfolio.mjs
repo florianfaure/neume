@@ -4,9 +4,14 @@
 //   node scripts/copy-from-portfolio.mjs [chemin-du-portfolio]          refait la copie
 //   node scripts/copy-from-portfolio.mjs [chemin-du-portfolio] --check  échoue si une copie diffère
 //
+// Le --check compare chaque copie au portfolio TEL QU'IL ÉTAIT au commit noté dans COPIES.md, pas à son état
+// du jour : il refuse une copie retouchée ici, ou recopiée sans que le commit ait suivi. Les fichiers que le
+// portfolio a changés depuis sont signalés, sans faire échouer : reprendre une version plus récente se décide.
+//
 // Chemin par défaut : $PORTFOLIO_PATH, sinon le dossier `portfolio` voisin du dépôt (../../portfolio depuis site/). Le mode --check, sans
 // portfolio présent sur la machine (CI), saute proprement avec un avertissement.
 // Règle (site/COPIES.md) : on ne modifie jamais une copie ici, on corrige dans le portfolio puis on recopie.
+import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -55,11 +60,40 @@ if (!existsSync(portfolio)) {
   process.exit(1);
 }
 
+// Un fichier du portfolio à un commit donné, ou null s'il n'y existe pas.
+const at = (commit, rel) => {
+  try {
+    return execFileSync("git", ["-C", portfolio, "show", `${commit}:${rel}`], {
+      maxBuffer: 1 << 28,
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+  } catch {
+    return null;
+  }
+};
+
+let source = null;
+if (check) {
+  source = readFileSync(join(SITE, "COPIES.md"), "utf8").match(/^Commit du portfolio.*`([0-9a-f]{40})`/m)?.[1];
+  if (!source) {
+    console.error("COPIES.md ne dit pas de quel commit du portfolio viennent les copies.");
+    process.exit(1);
+  }
+  try {
+    execFileSync("git", ["-C", portfolio, "cat-file", "-e", `${source}^{commit}`], { stdio: "ignore" });
+  } catch {
+    console.error(`Le commit ${source} (COPIES.md) est introuvable dans ${portfolio}.`);
+    process.exit(1);
+  }
+}
+
 let bad = 0;
+const moved = [];
 for (const rel of COPIES) {
   const from = join(portfolio, rel);
   const to = join(SITE, rel);
-  if (!existsSync(from)) {
+  const original = check ? at(source, rel) : null;
+  if (check ? !original : !existsSync(from)) {
     console.error(`SOURCE ABSENTE  ${rel}`);
     bad++;
     continue;
@@ -68,10 +102,11 @@ for (const rel of COPIES) {
     if (!existsSync(to)) {
       console.error(`COPIE ABSENTE   ${rel}`);
       bad++;
-    } else if (!readFileSync(from).equals(readFileSync(to))) {
+    } else if (!original.equals(readFileSync(to))) {
       console.error(`DIFFÈRE         ${rel}`);
       bad++;
     }
+    if (!existsSync(from) || !original.equals(readFileSync(from))) moved.push(rel);
   } else {
     mkdirSync(dirname(to), { recursive: true });
     copyFileSync(from, to);
@@ -96,9 +131,10 @@ if (check) {
     console.error(`\n${bad} écart(s). Corrige dans le portfolio puis relance sans --check.`);
     process.exit(1);
   }
-  console.log(`copy-from-portfolio --check : ${COPIES.length} copies identiques à ${portfolio}.`);
+  console.log(`copy-from-portfolio --check : ${COPIES.length} copies identiques au portfolio, commit ${source.slice(0, 7)}.`);
+  if (moved.length) console.log(`Le portfolio a changé depuis (${moved.length}) : ${moved.join(", ")}.`);
 } else if (bad) {
   process.exit(1);
 } else {
-  console.log(`${COPIES.length} fichiers copiés depuis ${portfolio}.`);
+  console.log(`${COPIES.length} fichiers copiés depuis ${portfolio}. Note le commit d'origine dans COPIES.md.`);
 }
